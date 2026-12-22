@@ -52,7 +52,9 @@
         cameras.forEach((cameraId, key) => {
             const img = document.createElement('img');
             img.alt = `Camera ${key}`;
-            img.id = cameraId;          // store the numeric ID so refresh works
+            img.id = cameraId;
+            img.loading = 'lazy';
+            img.decoding = 'async';
             img.src = getURL(cameraId);
             container.appendChild(img);
         });
