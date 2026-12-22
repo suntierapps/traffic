@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>traffic-cameras</title>
+    <style>
+        * {
+            background: #111;
+        }
+        #camera-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #camera-container > img {
+            border-radius: 8px;
+            width: 100%;
+            max-height: 90vh;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div id="camera-container"></div>
+
+    <script type="module">
+        const cameras = new Map([
+            ['Elmo', '177978'],
+            ['Price', '178088'],
+            ['Helper', '178467'],
+            ['Helper-North', '178930'],
+            ['Time-to-SLC', '179526'],
+            ['Bend', '180081'],
+            ['Slot', '177217'],
+            ['US-6-milepost-222', '179272'],
+            ['Colton', '179817'],
+            ['Soldier', '179837'],
+            ['Tucker', '179545'],
+            ['Tucker-North', '180286'],
+            ['Cedar-Haven', '180276'],
+            ['Spanish-River', '177830'],
+            ['US-6-milepost-182', '177580'],
+            ['Spanish-Fork', '179394'],
+            ['Spanish-Fork-North', '177662']
+        ]);
+
+        const container = document.getElementById('camera-container');
+
+        cameras.forEach((cameraId, key) => {
+            const img = document.createElement('img');
+            img.alt = `Camera ${key}`;
+            img.id = cameraId;          // store the numeric ID so refresh works
+            img.src = getURL(cameraId);
+            container.appendChild(img);
+        });
+
+        function getURL(id) {
+            return `https://udottraffic.utah.gov/map/Cctv/${id}?t=${Date.now()}`;
+        }
+
+        function refresh() {
+            document.querySelectorAll('#camera-container img').forEach(img => {
+                img.src = getURL(img.id);
+            });
+        }
+
+        const refreshIntervalMs = 1 * 60 * 1000;
+        const intervalId = setInterval(refresh, refreshIntervalMs);
+
+        window.addEventListener('unload', () => clearInterval(intervalId));
+    </script>
+</body>
+</html>
