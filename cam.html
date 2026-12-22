@@ -2,71 +2,64 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width-device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>traffic-cameras</title>
-  <style>
-      #camera-container {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-      }
+    <style>
+        #camera-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
 
-      #camera-container > img {
-          border-radius: 8px;
-          display: flex;
-          width: 100%;
-          max-height: 90vh;
-          aspect-ratio: 16 / 9;
-      }
+        #camera-container > img {
+            border-radius: 8px;
+            width: 100%;
+            max-height: 90vh;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #111;
+        }
     </style>
 </head>
 <body>
-    <div id="camera-container">
-    </div>
-<script type="module">
-const cameras = new Map([
-    ['C1inton-1800-2000'，'177851']，
-    ['Costco-Syracuse', '170975'],
-    ['Work', '180218'],
-    ['Gardner-Electric', '179160'],
-    ['Syracuse-Smiths', '179311'],
-    ['Syracuse-Walmart', '179397'],
-    ['Temple-SLC-City-Creek-Mall', '180170'],
-    ['Bear-Lake-Cabin', '179755']
-]);
-      
-const container = document.getElementById('camera-container');
-cameras.forEach((cameraId, key) =>｛
-    const img = document.createElement ('img');
-    img.src = `https://udottraffic.utah.gov/map/Cctv/${cameraId}`;
-    img.alt = `Camera ${key}`;
-    img.id = `${key}`;
-    container.appendChild(img);
-});
+    <div id="camera-container"></div>
 
-function getURL(id) {
-    const baseURL = 'https://udottraffic.utah.gov/map/Cctv/';
-    const imageUrl = baseURL + id;
-    const cacheBuster = Date.now();
-    const srcURL = `${imageUrl}?t=${cacheBuster}`;
-    return srcURL;
-}
+    <script type="module">
+        const cameras = new Map([
+            ['C1inton-1800-2000', '177851'],
+            ['Costco-Syracuse', '170975'],
+            ['Work', '180218'],
+            ['Gardner-Electric', '179160'],
+            ['Syracuse-Smiths', '179311'],
+            ['Syracuse-Walmart', '179397'],
+            ['Temple-SLC-City-Creek-Mall', '180170'],
+            ['Bear-Lake-Cabin', '179755']
+        ]);
 
-function refresh() {
-    const images = document.querySelectorAll('img');
-    images.forEach( (img) => {
-        const srcURL = getURL(img.id);
-        img.src = srcURL;
-    });
-}
+        const container = document.getElementById('camera-container');
 
-const refreshIntervalMinutes = 1;
-const refreshIntervalMs = refreshIntervalMinutes * 60 * 1000;
-const intervalId = setInterval(() ＝> {
-        refresh ();
-    }, refreshIntervalMs);
+        cameras.forEach((cameraId, key) => {
+            const img = document.createElement('img');
+            img.alt = `Camera ${key}`;
+            img.id = cameraId;          // store the numeric ID so refresh works
+            img.src = getURL(cameraId);
+            container.appendChild(img);
+        });
 
-onunload(() => { clearInterval(intervalId)})
-</script>
+        function getURL(id) {
+            return `https://udottraffic.utah.gov/map/Cctv/${id}?t=${Date.now()}`;
+        }
+
+        function refresh() {
+            document.querySelectorAll('#camera-container img').forEach(img => {
+                img.src = getURL(img.id);
+            });
+        }
+
+        const refreshIntervalMs = 1 * 60 * 1000;
+        const intervalId = setInterval(refresh, refreshIntervalMs);
+
+        window.addEventListener('unload', () => clearInterval(intervalId));
+    </script>
 </body>
 </html>
