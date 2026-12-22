@@ -38,9 +38,9 @@ const cameras = new Map([
 const container = document.getElementById('camera-container');
 cameras.forEach((cameraId, key) =>｛
     const img = document.createElement ('img');
-    img.src = 'https://udottraffic.utah.gov/map/Cctv/${cameraId}';
-    img.alt = 'Camera ${key}";
-    img.id = '${key}';
+    img.src = `https://udottraffic.utah.gov/map/Cctv/${cameraId}`;
+    img.alt = `Camera ${key}`;
+    img.id = `${key}`;
     container.appendChild(img);
 });
 
